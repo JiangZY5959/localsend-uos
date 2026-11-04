@@ -1,4 +1,4 @@
-# LocalSend for UOS（飞腾 D3000 / x86_64）
+# LocalSend for UOS（ARM64 / x86_64）
 
 > **本项目不是 LocalSend 官方发行版。**
 > 它是在官方 [localsend/localsend](https://github.com/localsend/localsend) **v1.18.2** 源码与二进制基础上，
@@ -6,8 +6,12 @@
 >
 > | 架构 | 适用平台 | 安装包 |
 > | --- | --- | --- |
-> | **aarch64 / arm64** | 飞腾 D3000、鲲鹏、部分麒麟 | `LocalSend-1.18.2-linux-arm64-uos-glibc228-v3-for-UOS飞腾D3000.deb` |
-> | **x86_64 / amd64** | 兆芯、海光、Intel/AMD 国产整机 | `LocalSend-1.18.2-linux-amd64-uos-glibc228-v1-for-UOS-x86_64.deb` |
+> | **aarch64 / arm64** | 飞腾 D3000、鲲鹏、部分麒麟 | `LocalSend-1.18.2-linux-aarch64-uos-glibc228-v3-for-UOS-ARM64.deb` |
+> | **x86_64 / amd64** | 兆芯、海光、Intel/AMD 国产整机 | `LocalSend-1.18.2-linux-x86_64-uos-glibc228-v1-for-UOS-x86_64.deb` |
+>
+> 两个包的 **包名统一为 `org.localsend`**，只在应用菜单显示名上区分：
+> `LocalSend for UOS (ARM64)` / `LocalSend for UOS (x86_64)`。
+> 因包名相同，**同一台机器只能装其中一个**（跨架构本来也装不了另一个）。
 >
 > 上游代码版权归 LocalSend 原作者所有，本项目仅提供重新打包脚本与二进制安装包。
 
@@ -78,8 +82,8 @@ Rust 端只需额外装 `x86_64-unknown-linux-gnu` target，依赖本身是纯 R
 ## 下载现成安装包
 
 - **GitHub Releases**：<https://github.com/JiangZY5959/localsend-uos/releases>
-  - `v1.18.2-uos3`（aarch64 / 飞腾 D3000）
-  - `v1.18.2-uos3-x86_64`（x86_64）
+  - `v1.18.2-uos3arm`（aarch64 / 飞腾、鲲鹏）
+  - `v1.18.2-uos3x86`（x86_64）
 - **GitCode**：仓库 `dist` 分支里直接取 deb
   <https://gitcode.com/gcw_6ciOFeue/localsend-uos/tree/dist>
 
@@ -95,10 +99,10 @@ uname -m      # aarch64 = 飞腾/鲲鹏；x86_64 = 兆芯/海光/Intel AMD
 
 ```bash
 # 飞腾 D3000
-sudo dpkg -i LocalSend-1.18.2-linux-arm64-uos-glibc228-v3-for-UOS飞腾D3000.deb
+sudo dpkg -i LocalSend-1.18.2-linux-aarch64-uos-glibc228-v3-for-UOS-ARM64.deb
 
 # x86_64
-sudo dpkg -i LocalSend-1.18.2-linux-amd64-uos-glibc228-v1-for-UOS-x86_64.deb
+sudo dpkg -i LocalSend-1.18.2-linux-x86_64-uos-glibc228-v1-for-UOS-x86_64.deb
 ```
 
 依赖（UOS 桌面版通常已自带，无需 `apt -f install`）：
@@ -106,7 +110,8 @@ sudo dpkg -i LocalSend-1.18.2-linux-amd64-uos-glibc228-v1-for-UOS-x86_64.deb
 `gir1.2-ayatanaappindicator3-0.1`、`xdg-user-dirs`。
 
 装完会生成 `/usr/bin/localsend_app` 软链接和 `/usr/share/applications/localsend_app.desktop`，
-应用菜单里会出现图标。版本号标为 `1.18.2+64.uos3`，与官方包区分。
+应用菜单里会出现图标。包名为 `org.localsend`，版本号 ARM64 标 `1.18.2+64.uos3arm`、
+x86_64 标 `1.18.2+64.uos3x86`，与官方包区分。
 
 ## 验证结果
 
@@ -152,8 +157,13 @@ EOF
 cargo build --release -p rust_lib_localsend_app
 dpkg-deb -x LocalSend-1.18.2-linux-arm-64.deb root
 dpkg-deb -e LocalSend-1.18.2-linux-arm-64.deb DEBIAN_orig
-bash build_deb.sh target/release/librust_lib_localsend_app.so out.deb
+VERSION=1.18.2+64.uos3arm bash build_deb.sh \
+  target/release/librust_lib_localsend_app.so \
+  LocalSend-1.18.2-linux-aarch64-uos-glibc228-v3-for-UOS-ARM64.deb
 ```
+
+两个脚本都支持 `PKGNAME`（默认 `org.localsend`）和 `APPTITLE`（菜单显示名）环境变量覆盖，
+例如改成 `APPTITLE="LocalSend for UOS (ARM64)"`。
 
 ### x86_64（同机交叉）
 

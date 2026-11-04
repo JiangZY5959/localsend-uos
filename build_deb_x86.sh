@@ -10,7 +10,9 @@ BASE="${BUILD_DIR:-/home/uos/localsend-x86}"
 SRC="${SRC_DIR:-/home/uos/localsend-build/localsend-1.18.2}"
 PLUGIN_SRC="${PLUGIN_SRC:-/home/uos/localsend-build/plugins/desktop_drop_tolerant.c}"
 PATCH="${PATCH_PY:-/home/uos/localsend-build/patch_versym.py}"
-VERSION="${VERSION:-1.18.2+64.uos3}"
+VERSION="${VERSION:-1.18.2+64.uos3x86}"
+PKGNAME="${PKGNAME:-org.localsend}"
+APPTITLE="${APPTITLE:-LocalSend for UOS (x86_64)}"
 OUT="${1:-$BASE/LocalSend-1.18.2-linux-amd64-uos-glibc228-v1-for-UOS-x86_64.deb}"
 PY=/home/uos/.workbuddy/binaries/python/versions/3.13.12/bin/python3
 TC=$BASE/tc
@@ -81,12 +83,16 @@ EOF
   chmod 755 pkg/opt/localsend_app/localsend_app
 fi
 
-# ---------- 4) 控制文件：libc6 地板降到 2.28 ----------
+# ---------- 4) 控制文件：libc6 地板降到 2.28，包名统一为 org.localsend ----------
 SIZE=$(du -sk pkg | cut -f1)
-sed -e "s/^Pre-Depends:.*/Pre-Depends: libc6 (>= 2.28)/" \
+sed -e "s/^Package:.*/Package: $PKGNAME/" \
+    -e "s/^Pre-Depends:.*/Pre-Depends: libc6 (>= 2.28)/" \
     -e "s/^Installed-Size:.*/Installed-Size: $SIZE/" \
     -e "s/^Version:.*/Version: $VERSION/" \
     DEBIAN_orig/control > pkg/DEBIAN/control
+
+# 4.1) 应用菜单显示名区分架构（包名相同，靠 Name 区分）
+sed -i "s/^Name=.*/Name=$APPTITLE/" pkg/usr/share/applications/localsend_app.desktop
 
 cp DEBIAN_orig/postinst DEBIAN_orig/postrm pkg/DEBIAN/ 2>/dev/null || cp DEBIAN_orig/postinst pkg/DEBIAN/
 chmod 755 pkg/DEBIAN/postinst

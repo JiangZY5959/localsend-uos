@@ -1,2 +1,2 @@
-49d12ae50420c44ff0c47b761fadb77296e5dcd47b790a6f284cb9cd74c67f8d  LocalSend-1.18.2-linux-amd64-uos-glibc228-v1-for-UOS-x86_64.deb
-1b387e0ef6af37d61fc815ff846ab1cbdb3cc2cd343f87cb41092b75ee50b0e7  LocalSend-1.18.2-linux-arm64-uos-glibc228-v3-for-UOS飞腾D3000.deb
+851e5606ae9a04d30313a862c50dc09c906a07de1c259f202e3451fe82b0dc96  LocalSend-1.18.2-linux-aarch64-uos-glibc228-v3-for-UOS-ARM64.deb
+713fdfc7f6f20a1e42bc88f84665bb3970ad0a310245dd4fb596e7ba720181f5  LocalSend-1.18.2-linux-x86_64-uos-glibc228-v1-for-UOS-x86_64.deb
