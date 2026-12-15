@@ -1,2 +1,2 @@
-851e5606ae9a04d30313a862c50dc09c906a07de1c259f202e3451fe82b0dc96  LocalSend-1.18.2-linux-aarch64-uos-glibc228-v3-for-UOS-ARM64.deb
-713fdfc7f6f20a1e42bc88f84665bb3970ad0a310245dd4fb596e7ba720181f5  LocalSend-1.18.2-linux-x86_64-uos-glibc228-v1-for-UOS-x86_64.deb
+b2e5adb2bcf7bdd94c875720c851aea43bc420b21b93eff835e4e594bc7972a6  LocalSend-1.19.1-linux-aarch64-uos-glibc228-v1-for-UOS-ARM64.deb
+e9c12d96f3834d517a325993dbcba3c0e29ba15365675aa1affd5759d735f994  LocalSend-1.19.1-linux-x86_64-uos-glibc228-v1-for-UOS-x86_64.deb

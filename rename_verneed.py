@@ -9,6 +9,18 @@ import struct
 import sys
 
 
+def elf_hash(name):
+    """SysV ELF hash，动态链接器用它比对版本名（vernaux.vna_hash）。"""
+    h = 0
+    for c in name.encode():
+        h = (h << 4) + c
+        g = h & 0xF0000000
+        if g:
+            h ^= g >> 24
+        h &= ~g
+    return h & 0xFFFFFFFF
+
+
 def main():
     path, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
     data = bytearray(open(path, "rb").read())
@@ -55,8 +67,10 @@ def main():
             h, flags, other, nm, anext = struct.unpack_from("<IHHII", data, aux)
             cur, _len = getstr(nm)
             if cur == src:
+                struct.pack_into("<I", data, aux, elf_hash(dst))
                 struct.pack_into("<I", data, aux + 8, dst_off)
-                print("版本记录 %s -> %s (vernaux @0x%x)" % (src, dst, aux))
+                print("版本记录 %s -> %s (vernaux @0x%x, hash=0x%x)"
+                      % (src, dst, aux, elf_hash(dst)))
                 hits += 1
             if anext == 0:
                 break
